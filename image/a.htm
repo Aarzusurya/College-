@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="referrer" content="origin-when-cross-origin">
+    <script>//<![CDATA[
+      var s = false;
+      function l() {
+        setTimeout(f, 10000);
+        if (document.referrer) {
+          try {
+            var pm = /(^|&|\?)px=([^&]*)(&|$)/i;
+            var px = window.location.href.match(pm);
+            var rs = document.referrer;
+            if (px != null) {
+              if (rs.match(pm))
+                rs = rs.replace(pm, "$1px=" + px[2] + "$3");
+              else if (rs.indexOf("?") != -1)
+                rs = rs + "&px=" + px[2];
+              else
+                rs = rs + "?px=" + px[2];
+            }
+            history.replaceState({}, "Bing", rs);
+            window.addEventListener("pageshow", function(e) { if (e.persisted || (typeof window.performance != "undefined" && window.performance.navigation.type === 2)) window.location.reload(); });
+            s = true;
+            setTimeout(r, 10);
+            return;
+          } catch (e) {}
+        }
+        r();
+      }
+      function r() {
+        var u = "/images/search?FORM=IARRTH&q=christie+brinkley&id=E9E7D302FDCE730CE0FD0130C048373E2FEE5BA1";
+        if (s)
+          window.location.href = u;
+        else
+          window.location.replace(u);
+      }
+      function f() {
+        document.getElementById("fb").style.display = "block";
+      }
+      //]]>
+    </script>
+  </head>
+  <body onload="l()">
+    <div id="fb" style="display: none">
+      Please <a href="https://www.bing.com/ck/a?!&&p=d1c170858aa5db12df434f375aeb3f792b6aedfa7ba35b72ce697b76640c6ecbJmltdHM9MTc1NDAwNjQwMA&ptn=3&ver=2&hsh=4&fclid=379a55b3-3708-6c77-183c-415c360e6dac&u=a1L2ltYWdlcy9zZWFyY2g_Rk9STT1JQVJSVEgmcT1jaHJpc3RpZSticmlua2xleSZpZD1FOUU3RDMwMkZEQ0U3MzBDRTBGRDAxMzBDMDQ4MzczRTJGRUU1QkEx&ntb=F">click here</a> if the page does not redirect automatically ...
+    </div>
+  </body>
+</html>
